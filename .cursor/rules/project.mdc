@@ -1,0 +1,41 @@
+---
+description: BMSIT&M Placement Portal conventions for architecture, persistence, UI, and tests
+alwaysApply: true
+---
+
+# BMSIT&M Placement Portal Rules
+
+## Architecture
+- Keep database access, repositories, business services, validation, analytics, and Streamlit UI in separate modules.
+- Put persistence in `src/database.py`, `src/schema.py`, and `src/repositories.py`.
+- Put validation in `src/validators.py` and workflows in `src/services.py`.
+- Put eligibility explanations in `src/eligibility.py`.
+- Put login and password hashing in `src/auth.py`.
+- Keep page rendering in `src/pages/` and shared widgets in `src/ui_components.py`.
+- Use type hints on business logic and data-access functions.
+- Do not place SQL or business rules directly in Streamlit page files.
+
+## UI
+- Use the centralized design tokens and components in `src/branding.py` and `src/ui_components.py`.
+- Keep the navy, accent, teal, and surface palette consistent across portals.
+- Show one college logo in the primary branding area of each screen.
+- Require login before showing placement workflows.
+- Keep College, Student, and Company navigation compact and role-specific.
+
+## SQLite persistence
+- The application database filename is `placement_drives.db`.
+- Enable `PRAGMA foreign_keys = ON` on every connection.
+- Use parameterized SQL only.
+- Preserve existing records during initialization, migrations, and demo seeding.
+- Never reset the existing database during normal startup.
+- Treat each `companies` row as one recruitment drive.
+- Prevent duplicate applications with a unique constraint on `(company_id, student_id)`.
+
+## Testing
+- Use temporary SQLite databases in tests. Never run tests against `placement_drives.db`.
+- Cover initialization, persistence, validation, eligibility, applications, analytics, CSV export, seed repeatability, and portal rendering.
+- Do not claim a test passed unless it was executed.
+
+## Completeness
+- Do not leave placeholder functions, TODO-only features, fake buttons, or hardcoded analytics.
+- Keep README commands, demo credentials, and verification results accurate.

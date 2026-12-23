@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+placement_drives.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.streamlit/secrets.toml
+data/portal.log
